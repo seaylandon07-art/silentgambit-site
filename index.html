@@ -3,38 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silent Gambit — AI front desk for local businesses</title>
-<meta name="description" content="Silent Gambit sets up AI receptionists and missed-call recovery for local service businesses. Every call answered, every lead followed up.">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8791f'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<title>Silent Gambit: AI front desk for local businesses</title>
+<meta name="description" content="Silent Gambit sets up an AI receptionist for local service businesses. It picks up when you can't, books the job, and leaves you the message.">
+<meta name="theme-color" content="#1d3b32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f6c3cf'/%3E%3Crect width='64' height='10' fill='%23e3a0b2'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow,Arial,sans-serif' font-size='30' font-weight='700' fill='%235c1f31' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--bg:#0a0a0b;--line:#232327;--ink:#f2f2f3;--muted:#9a9aa2;--accent:#e8791f;--accent-2:#ff9a3d}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 380px at 50% -40px,rgba(232,121,31,.22),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);opacity:.55}
-  header{max-width:1080px;width:100%;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:12px;font-weight:700}
-  .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(160deg,var(--accent-2),var(--accent));box-shadow:0 0 28px rgba(232,121,31,.45)}
-  main{flex:1;display:grid;place-items:center;text-align:center;padding:60px 24px}
-  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent-2);border:1px solid rgba(232,121,31,.35);padding:6px 14px;border-radius:999px;margin-bottom:26px}
-  h1{font-size:clamp(38px,6.5vw,70px);line-height:1.04;letter-spacing:-1.5px;font-weight:800;max-width:860px}
-  h1 span{background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-  p{max-width:600px;margin:22px auto 0;color:var(--muted);font-size:18px;line-height:1.55}
-  .soon{margin-top:34px;font-size:14px;color:var(--muted)}
-  .soon b{color:var(--ink)}
-  footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--muted);font-size:13px;text-align:center}
+/* IDEA   the pink "While You Were Out" pad from every shop's front counter, on a green desk blotter.
+          Each call the assistant takes becomes a filled-in slip.
+   COLOUR desk green, slip pink, printed wine ink, ballpoint blue. One palette, day or night.
+   TYPE   Archivo, condensed for display and normal width for text; Kalam only for the pen on the slips.
+   LAYOUT headline top left, three slips across the counter, plain list, pink closing band. */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Kalam;src:url(fonts/kalam.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{
+  --desk:#1d3b32; --desk-deep:#16302a; --paper:#f3eee2; --soft:#b7c9bf; --rule:#34564b;
+  --slip:#f6c3cf; --slip-edge:#e3a0b2; --form:#5c1f31; --pen:#1c3fa8;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--paper);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px}
+.name{font-weight:800;font-stretch:75%;font-size:24px;letter-spacing:.01em}
+.place{color:var(--soft);font-size:15px}
+
+.hero{padding-block:clamp(28px,6vw,72px) clamp(24px,4vw,44px)}
+h1{margin:0;font-weight:800;font-stretch:68%;font-size:clamp(46px,9vw,112px);line-height:.94;letter-spacing:-.005em;max-width:22ch;text-wrap:balance}
+.lede{margin:clamp(18px,2.4vw,28px) 0 0;max-width:52ch;font-size:clamp(17px,1.5vw,20px);color:var(--paper)}
+
+.counter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);align-items:start;padding-block:8px clamp(20px,3vw,32px)}
+.slip{--r:0deg;position:relative;background:var(--slip);color:var(--form);padding:26px 20px 16px;box-shadow:7px 9px 0 rgba(8,22,18,.38);transform:rotate(var(--r));animation:drop .55s cubic-bezier(.2,.8,.25,1) both}
+.slip::before{content:"";position:absolute;inset:0 0 auto 0;height:11px;background:var(--slip-edge)}
+.slip:nth-child(1){--r:-1.8deg}
+.slip:nth-child(2){--r:1.1deg;margin-top:22px;animation-delay:.12s}
+.slip:nth-child(3){--r:-.7deg;margin-top:6px;animation-delay:.24s}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) rotate(calc(var(--r) - 5deg))}to{opacity:1;transform:rotate(var(--r))}}
+.head{margin:0 0 12px;font-weight:900;font-stretch:66%;font-size:27px;line-height:1;letter-spacing:.03em;text-transform:uppercase;text-align:center}
+.f{display:flex;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--form);min-height:34px}
+.f+.f{margin-top:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.lab{font-size:12.5px;font-weight:600;padding-bottom:5px;white-space:nowrap}
+.pen{font-family:Kalam,"Comic Sans MS",cursive;color:var(--pen);font-size:21px;line-height:1.15;padding-bottom:1px;white-space:nowrap}
+.checks{list-style:none;margin:12px 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13.5px;font-weight:600}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--form)}
+.checks .on{position:relative}
+.checks .on::after{content:"";position:absolute;left:3px;top:-4px;width:9px;height:17px;border:solid var(--pen);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(38deg) skewX(-6deg)}
+.msg{margin:0;font-family:Kalam,"Comic Sans MS",cursive;color:var(--pen);font-size:20px;line-height:32px;min-height:128px;background:repeating-linear-gradient(to bottom,transparent 0 30.5px,var(--form) 30.5px 32px)}
+.by{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+.note{margin:0;color:var(--soft);font-size:15px;padding-bottom:clamp(36px,6vw,72px)}
+
+.does{background:var(--desk-deep);padding-block:clamp(40px,6vw,80px)}
+h2{margin:0 0 clamp(18px,2.5vw,30px);font-weight:800;font-stretch:70%;font-size:clamp(30px,4.2vw,50px);line-height:1}
+.list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
+.list div{border-top:1px solid var(--rule);padding-block:16px}
+.list dt{font-weight:700;font-size:19px}
+.list dd{margin:2px 0 0;color:var(--soft)}
+
+.close{background:var(--slip);color:var(--form);padding-block:clamp(40px,6vw,76px) 24px}
+.close p{margin:0}
+.soon{font-weight:800;font-stretch:68%;font-size:clamp(38px,6.6vw,84px);line-height:.96;max-width:16ch;text-wrap:balance}
+.local{margin-top:16px !important;font-size:18px;max-width:46ch}
+.fine{margin-top:clamp(36px,5vw,64px) !important;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--form);padding-top:14px}
+
+@media(max-width:900px){
+  .counter{grid-template-columns:minmax(0,1fr);max-width:400px;gap:26px}
+  .slip:nth-child(2),.slip:nth-child(3){margin-top:0}
+  .slip:nth-child(2){margin-left:14px}
+  .list{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.slip{animation:none}}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<header><span class="mark">SG</span>Silent Gambit</header>
+
+<header class="wrap top">
+  <span class="name">Silent Gambit</span>
+  <span class="place">Storm Lake, Iowa</span>
+</header>
+
 <main>
-  <div>
-    <div class="eyebrow">AI front desk for local businesses</div>
-    <h1>Every missed call is a job <span>your competitor gets.</span></h1>
-    <p>Silent Gambit sets up an AI receptionist for service businesses. It answers every call, texts back missed callers, books the job and follows up on leads, around the clock.</p>
-    <div class="soon"><b>Opening for first clients soon.</b></div>
-  </div>
+  <section class="wrap hero">
+    <h1>Every missed call is a job your competitor gets.</h1>
+    <p class="lede">Silent Gambit sets up an AI receptionist for local service businesses. It picks up when you can't, books the job, and leaves you the message.</p>
+  </section>
+
+  <section class="wrap" aria-label="Sample messages">
+    <div class="counter">
+      <article class="slip">
+        <p class="head">While you were out</p>
+        <div class="two">
+          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
+          <div class="f"><span class="lab">Time</span><span class="pen">2:14 AM</span></div>
+        </div>
+        <div class="f"><span class="lab">Caller</span><span class="pen">Karen Schmidt</span></div>
+        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0142</span></div>
+        <ul class="checks"><li class="on">Urgent</li><li>Booked</li><li class="on">Sent to on-call</li><li>Español</li></ul>
+        <p class="msg">Furnace quit. 15 degrees out and a newborn at home. Put her through to the on-call tech.</p>
+        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
+      </article>
+
+      <article class="slip">
+        <p class="head">While you were out</p>
+        <div class="two">
+          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
+          <div class="f"><span class="lab">Time</span><span class="pen">12:40 PM</span></div>
+        </div>
+        <div class="f"><span class="lab">Caller</span><span class="pen">Brian Olsen</span></div>
+        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0187</span></div>
+        <ul class="checks"><li>Urgent</li><li class="on">Booked</li><li>Sent to on-call</li><li>Español</li></ul>
+        <p class="msg">AC tune-up before summer. On the schedule Thursday at 9. 812 Burberry St.</p>
+        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
+      </article>
+
+      <article class="slip">
+        <p class="head">While you were out</p>
+        <div class="two">
+          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
+          <div class="f"><span class="lab">Time</span><span class="pen">7:05 PM</span></div>
+        </div>
+        <div class="f"><span class="lab">Caller</span><span class="pen">María González</span></div>
+        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0119</span></div>
+        <ul class="checks"><li>Urgent</li><li class="on">Booked</li><li>Sent to on-call</li><li class="on">Español</li></ul>
+        <p class="msg">No heat upstairs since this morning. Whole call in Spanish. Booked Friday at 2.</p>
+        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
+      </article>
+    </div>
+    <p class="note">Sample calls. You get each one as a text the moment the call ends.</p>
+  </section>
+
+  <section class="does">
+    <div class="wrap">
+      <h2>What it does for your shop</h2>
+      <dl class="list">
+        <div><dt>Answers every call</dt><dd>Day, night, weekends, and while you're on a roof or under a truck.</dd></div>
+        <div><dt>Books the job</dt><dd>Straight onto your calendar, in the time slots you choose.</dd></div>
+        <div><dt>Sends emergencies to your cell</dt><dd>A gas smell or a burst pipe doesn't wait for morning.</dd></div>
+        <div><dt>Speaks English and Spanish</dt><dd>It switches on its own as soon as the caller does.</dd></div>
+        <div><dt>Tells you who called</dt><dd>Name, number, and what they need, right after every call.</dd></div>
+        <div><dt>Says what it is</dt><dd>If a caller asks, it says it's an AI and offers a real person.</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
-<footer>© 2026 Silent Gambit</footer>
+
+<footer class="close">
+  <div class="wrap">
+    <p class="soon">Opening for first clients soon.</p>
+    <p class="local">Built and run in Storm Lake by someone you can drive to. Set up for your business, your prices, and your town.</p>
+    <p class="fine"><span>© 2026 Silent Gambit</span><span>AI front desk for local businesses</span></p>
+  </div>
+</footer>
+
 </body>
 </html>
