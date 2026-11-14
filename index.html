@@ -3,159 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silent Gambit: AI front desk for local businesses</title>
-<meta name="description" content="Silent Gambit sets up an AI receptionist for local service businesses. It picks up when you can't, books the job, and leaves you the message.">
-<meta name="theme-color" content="#1d3b32">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f6c3cf'/%3E%3Crect width='64' height='10' fill='%23e3a0b2'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow,Arial,sans-serif' font-size='30' font-weight='700' fill='%235c1f31' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<title>Silent Gambit | AI front desk for local businesses</title>
+<meta name="description" content="Silent Gambit sets up an AI receptionist for local service businesses. Every call answered, every job booked, day or night.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* IDEA   the pink "While You Were Out" pad from every shop's front counter, on a green desk blotter.
-          Each call the assistant takes becomes a filled-in slip.
-   COLOUR desk green, slip pink, printed wine ink, ballpoint blue. One palette, day or night.
-   TYPE   Archivo, condensed for display and normal width for text; Kalam only for the pen on the slips.
-   LAYOUT headline top left, three slips across the counter, plain list, pink closing band. */
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Kalam;src:url(fonts/kalam.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{
-  --desk:#1d3b32; --desk-deep:#16302a; --paper:#f3eee2; --soft:#b7c9bf; --rule:#34564b;
-  --slip:#f6c3cf; --slip-edge:#e3a0b2; --form:#5c1f31; --pen:#1c3fa8;
-}
+:root{--bg:#000;--ink:#fff;--soft:#9b9b9b;--body:#cfcfcf;--line:#242424}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--desk);color:var(--paper);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.7 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,20px)}
+.label{font-size:12px;font-weight:400;font-stretch:112%;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:0}
 
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:22px}
-.name{font-weight:800;font-stretch:75%;font-size:24px;letter-spacing:.01em}
-.place{color:var(--soft);font-size:15px}
+.nav{position:absolute;inset:0 0 auto 0;z-index:2}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px}
+.brand{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;font-stretch:125%;letter-spacing:.42em;text-transform:uppercase}
+.brand svg{width:26px;height:26px;flex:none}
 
-.hero{padding-block:clamp(28px,6vw,72px) clamp(24px,4vw,44px)}
-h1{margin:0;font-weight:800;font-stretch:68%;font-size:clamp(46px,9vw,112px);line-height:.94;letter-spacing:-.005em;max-width:22ch;text-wrap:balance}
-.lede{margin:clamp(18px,2.4vw,28px) 0 0;max-width:52ch;font-size:clamp(17px,1.5vw,20px);color:var(--paper)}
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-content:center;padding-block:120px 80px}
+.hero .wrap{width:100%}
+.hero h1{margin:18px 0 0;font-weight:200;font-stretch:118%;font-size:clamp(40px,7.4vw,112px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+.wave{display:block;width:100%;height:clamp(90px,16vw,190px);margin-block:clamp(28px,5vw,56px)}
+.hero .sub{margin:0;max-width:50ch;font-size:clamp(17px,1.5vw,20px);color:var(--body)}
 
-.counter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);align-items:start;padding-block:8px clamp(20px,3vw,32px)}
-.slip{--r:0deg;position:relative;background:var(--slip);color:var(--form);padding:26px 20px 16px;box-shadow:7px 9px 0 rgba(8,22,18,.38);transform:rotate(var(--r));animation:drop .55s cubic-bezier(.2,.8,.25,1) both}
-.slip::before{content:"";position:absolute;inset:0 0 auto 0;height:11px;background:var(--slip-edge)}
-.slip:nth-child(1){--r:-1.8deg}
-.slip:nth-child(2){--r:1.1deg;margin-top:22px;animation-delay:.12s}
-.slip:nth-child(3){--r:-.7deg;margin-top:6px;animation-delay:.24s}
-@keyframes drop{from{opacity:0;transform:translateY(-34px) rotate(calc(var(--r) - 5deg))}to{opacity:1;transform:rotate(var(--r))}}
-.head{margin:0 0 12px;font-weight:900;font-stretch:66%;font-size:27px;line-height:1;letter-spacing:.03em;text-transform:uppercase;text-align:center}
-.f{display:flex;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--form);min-height:34px}
-.f+.f{margin-top:2px}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
-.lab{font-size:12.5px;font-weight:600;padding-bottom:5px;white-space:nowrap}
-.pen{font-family:Kalam,"Comic Sans MS",cursive;color:var(--pen);font-size:21px;line-height:1.15;padding-bottom:1px;white-space:nowrap}
-.checks{list-style:none;margin:12px 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13.5px;font-weight:600}
-.checks li{display:flex;align-items:center;gap:8px}
-.checks li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--form)}
-.checks .on{position:relative}
-.checks .on::after{content:"";position:absolute;left:3px;top:-4px;width:9px;height:17px;border:solid var(--pen);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(38deg) skewX(-6deg)}
-.msg{margin:0;font-family:Kalam,"Comic Sans MS",cursive;color:var(--pen);font-size:20px;line-height:32px;min-height:128px;background:repeating-linear-gradient(to bottom,transparent 0 30.5px,var(--form) 30.5px 32px)}
-.by{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
-.note{margin:0;color:var(--soft);font-size:15px;padding-bottom:clamp(36px,6vw,72px)}
+.band{border-top:1px solid var(--line);padding-block:clamp(64px,10vw,140px)}
+h2{margin:14px 0 0;font-weight:200;font-stretch:116%;font-size:clamp(28px,4vw,56px);line-height:1.1;text-transform:uppercase;letter-spacing:.015em;max-width:20ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,6vw,80px);border-top:1px solid var(--line)}
+.three div{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
+.three div+div{padding-left:28px}
+.three div:last-child{border-right:0}
+.three .n{font-size:13px;letter-spacing:.2em;color:var(--soft)}
+.three h3{margin:18px 0 8px;font-weight:400;font-stretch:112%;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.three p{margin:0;color:var(--body)}
 
-.does{background:var(--desk-deep);padding-block:clamp(40px,6vw,80px)}
-h2{margin:0 0 clamp(18px,2.5vw,30px);font-weight:800;font-stretch:70%;font-size:clamp(30px,4.2vw,50px);line-height:1}
-.list{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,72px)}
-.list div{border-top:1px solid var(--rule);padding-block:16px}
-.list dt{font-weight:700;font-size:19px}
-.list dd{margin:2px 0 0;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,110px);align-items:start}
+.split .copy p:not(.label){color:var(--body);max-width:44ch;margin:22px 0 0}
+.record{margin:0;border-top:1px solid var(--ink)}
+.record div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding-block:17px;border-bottom:1px solid var(--line)}
+.record dt{font-size:12px;font-weight:400;font-stretch:112%;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);padding-top:5px}
+.record dd{margin:0}
+.fine{margin:16px 0 0;font-size:13px;color:var(--soft)}
 
-.close{background:var(--slip);color:var(--form);padding-block:clamp(40px,6vw,76px) 24px}
-.close p{margin:0}
-.soon{font-weight:800;font-stretch:68%;font-size:clamp(38px,6.6vw,84px);line-height:.96;max-width:16ch;text-wrap:balance}
-.local{margin-top:16px !important;font-size:18px;max-width:46ch}
-.fine{margin-top:clamp(36px,5vw,64px) !important;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--form);padding-top:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line)}
+.facts div{padding:30px 24px 30px 0}
+.facts b{display:block;font-weight:200;font-stretch:116%;font-size:clamp(26px,3vw,40px);line-height:1.1;text-transform:uppercase}
+.facts span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
 
-@media(max-width:900px){
-  .counter{grid-template-columns:minmax(0,1fr);max-width:400px;gap:26px}
-  .slip:nth-child(2),.slip:nth-child(3){margin-top:0}
-  .slip:nth-child(2){margin-left:14px}
-  .list{grid-template-columns:minmax(0,1fr)}
+.end{border-top:1px solid var(--line);text-align:center;padding-block:clamp(90px,14vw,200px)}
+.end h2{margin-inline:auto;max-width:none;font-size:clamp(30px,5.2vw,76px)}
+.end p:not(.label){margin:26px auto 0;max-width:46ch;color:var(--body)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:26px}
+
+@media(max-width:860px){
+  .three,.split{grid-template-columns:minmax(0,1fr)}
+  .three div,.three div+div{border-right:0;border-bottom:1px solid var(--line);padding:26px 0}
+  .three div:last-child{border-bottom:0}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand{font-size:13px;letter-spacing:.3em}
+  .nav .label{display:none}
+  .record div{grid-template-columns:7.5em minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.slip{animation:none}}
 </style>
 </head>
 <body>
 
-<header class="wrap top">
-  <span class="name">Silent Gambit</span>
-  <span class="place">Storm Lake, Iowa</span>
-</header>
+<header class="nav"><div class="wrap">
+  <span class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v4M9 10v12M14 5v22M19 11v10M24 8v16M29 14v4"/></svg>
+    Silent Gambit
+  </span>
+  <span class="label">Storm Lake, Iowa</span>
+</div></header>
 
 <main>
-  <section class="wrap hero">
-    <h1>Every missed call is a job your competitor gets.</h1>
-    <p class="lede">Silent Gambit sets up an AI receptionist for local service businesses. It picks up when you can't, books the job, and leaves you the message.</p>
-  </section>
+  <section class="hero"><div class="wrap">
+    <p class="label">AI front desk for local businesses</p>
+    <h1>Every call,<br>answered.</h1>
+    <canvas class="wave" id="wave" role="img" aria-label="A voice on the line"></canvas>
+    <p class="sub">Every missed call is a job your competitor gets. Silent Gambit gives your business a receptionist that picks up day or night, books the job, and tells you who called.</p>
+  </div></section>
 
-  <section class="wrap" aria-label="Sample messages">
-    <div class="counter">
-      <article class="slip">
-        <p class="head">While you were out</p>
-        <div class="two">
-          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
-          <div class="f"><span class="lab">Time</span><span class="pen">2:14 AM</span></div>
-        </div>
-        <div class="f"><span class="lab">Caller</span><span class="pen">Karen Schmidt</span></div>
-        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0142</span></div>
-        <ul class="checks"><li class="on">Urgent</li><li>Booked</li><li class="on">Sent to on-call</li><li>Español</li></ul>
-        <p class="msg">Furnace quit. 15 degrees out and a newborn at home. Put her through to the on-call tech.</p>
-        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
-      </article>
-
-      <article class="slip">
-        <p class="head">While you were out</p>
-        <div class="two">
-          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
-          <div class="f"><span class="lab">Time</span><span class="pen">12:40 PM</span></div>
-        </div>
-        <div class="f"><span class="lab">Caller</span><span class="pen">Brian Olsen</span></div>
-        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0187</span></div>
-        <ul class="checks"><li>Urgent</li><li class="on">Booked</li><li>Sent to on-call</li><li>Español</li></ul>
-        <p class="msg">AC tune-up before summer. On the schedule Thursday at 9. 812 Burberry St.</p>
-        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
-      </article>
-
-      <article class="slip">
-        <p class="head">While you were out</p>
-        <div class="two">
-          <div class="f"><span class="lab">For</span><span class="pen">Mike</span></div>
-          <div class="f"><span class="lab">Time</span><span class="pen">7:05 PM</span></div>
-        </div>
-        <div class="f"><span class="lab">Caller</span><span class="pen">María González</span></div>
-        <div class="f"><span class="lab">Phone</span><span class="pen">712-555-0119</span></div>
-        <ul class="checks"><li>Urgent</li><li class="on">Booked</li><li>Sent to on-call</li><li class="on">Español</li></ul>
-        <p class="msg">No heat upstairs since this morning. Whole call in Spanish. Booked Friday at 2.</p>
-        <div class="by"><span class="lab">Taken by</span><span class="pen">Ava, AI front desk</span></div>
-      </article>
+  <section class="band"><div class="wrap">
+    <p class="label">The service</p>
+    <h2>A front desk that never steps away.</h2>
+    <div class="three">
+      <div><span class="n">01</span><h3>Answer</h3><p>Your phone is picked up on the first ring, around the clock, in English or Spanish.</p></div>
+      <div><span class="n">02</span><h3>Book</h3><p>The job goes straight onto your calendar. Emergencies ring through to your cell.</p></div>
+      <div><span class="n">03</span><h3>Report</h3><p>You get the caller's name, number, and what they need the moment the call ends.</p></div>
     </div>
-    <p class="note">Sample calls. You get each one as a text the moment the call ends.</p>
-  </section>
+  </div></section>
 
-  <section class="does">
-    <div class="wrap">
-      <h2>What it does for your shop</h2>
-      <dl class="list">
-        <div><dt>Answers every call</dt><dd>Day, night, weekends, and while you're on a roof or under a truck.</dd></div>
-        <div><dt>Books the job</dt><dd>Straight onto your calendar, in the time slots you choose.</dd></div>
-        <div><dt>Sends emergencies to your cell</dt><dd>A gas smell or a burst pipe doesn't wait for morning.</dd></div>
-        <div><dt>Speaks English and Spanish</dt><dd>It switches on its own as soon as the caller does.</dd></div>
-        <div><dt>Tells you who called</dt><dd>Name, number, and what they need, right after every call.</dd></div>
-        <div><dt>Says what it is</dt><dd>If a caller asks, it says it's an AI and offers a real person.</dd></div>
+  <section class="band"><div class="wrap split">
+    <div class="copy">
+      <p class="label">After every call</p>
+      <h2>Nothing lost. Nothing guessed.</h2>
+      <p>Each call becomes a clear record on your phone. No voicemail to dig through, and no customer left wondering if anyone heard them.</p>
+    </div>
+    <div>
+      <dl class="record">
+        <div><dt>Time</dt><dd>Thursday, 2:14 AM</dd></div>
+        <div><dt>Caller</dt><dd>Karen Schmidt, 712-555-0142</dd></div>
+        <div><dt>Need</dt><dd>Furnace out. 15 degrees outside, newborn at home.</dd></div>
+        <div><dt>Priority</dt><dd>Emergency</dd></div>
+        <div><dt>Outcome</dt><dd>Connected to the on-call technician</dd></div>
+        <div><dt>Handled by</dt><dd>Ava, AI front desk</dd></div>
       </dl>
+      <p class="fine">Sample call record.</p>
     </div>
-  </section>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <p class="label">The standard</p>
+    <div class="facts">
+      <div><b>24 / 7</b><span>Nights, weekends, and holidays</span></div>
+      <div><b>Bilingual</b><span>English and Spanish, switched by the caller</span></div>
+      <div><b>Honest</b><span>Says it's an AI when asked, and offers a person</span></div>
+      <div><b>Local</b><span>Built and run in Storm Lake, Iowa</span></div>
+    </div>
+  </div></section>
+
+  <section class="end"><div class="wrap">
+    <p class="label">Founding clients</p>
+    <h2>Opening soon.</h2>
+    <p>Silent Gambit is taking its first clients shortly. Set up for your business, your prices, and your town.</p>
+  </div></section>
 </main>
 
-<footer class="close">
-  <div class="wrap">
-    <p class="soon">Opening for first clients soon.</p>
-    <p class="local">Built and run in Storm Lake by someone you can drive to. Set up for your business, your prices, and your town.</p>
-    <p class="fine"><span>© 2026 Silent Gambit</span><span>AI front desk for local businesses</span></p>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <span class="label">© 2026 Silent Gambit</span>
+  <span class="label">Storm Lake, Iowa</span>
+</div></footer>
 
+<script>
+{
+const c=document.getElementById('wave'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,t=0;
+const amp=(u,t)=>{
+  const env=Math.pow(Math.sin(Math.PI*u),1.6);
+  const v=Math.sin(u*38+t*1.1)*.5+Math.sin(u*91-t*1.7)*.3+Math.sin(u*17+t*.6)*.2;
+  const words=.55+.45*Math.sin(u*9-t*.5);
+  return Math.abs(v)*env*words;
+};
+function draw(){
+  x.clearRect(0,0,W,H);
+  const gap=W<600?5:7,n=Math.floor(W/gap),mid=H/2;
+  x.lineWidth=1;
+  for(let i=0;i<=n;i++){
+    const u=i/n,a=amp(u,t),h=Math.max(.5,a*H*.48);
+    x.strokeStyle='rgba(255,255,255,'+(.28+.72*Math.min(1,a*1.6))+')';
+    x.beginPath();x.moveTo(i*gap+.5,mid-h);x.lineTo(i*gap+.5,mid+h);x.stroke();
+  }
+}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw();}
+function loop(){t+=.012;draw();requestAnimationFrame(loop);}
+new ResizeObserver(size).observe(c);size();
+if(!still)loop();
+}
+</script>
 </body>
 </html>
