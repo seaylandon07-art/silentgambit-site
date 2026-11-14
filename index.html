@@ -3,192 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silent Gambit — Make the move nobody sees</title>
-<meta name="description" content="Silent Gambit builds quiet, premium automation for simulators and games. Home of GateToGate for Microsoft Flight Simulator 2024.">
-<meta property="og:title" content="Silent Gambit">
-<meta property="og:description" content="Quiet, premium automation for simulators and games. Home of GateToGate.">
+<title>Silent Gambit — AI front desk for local businesses</title>
+<meta name="description" content="Silent Gambit sets up AI receptionists and missed-call recovery for local service businesses. Every call answered, every lead followed up.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8791f'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#0a0a0b; --panel:#121214; --line:#232327; --ink:#f2f2f3; --muted:#9a9aa2;
-    --accent:#e8791f; --accent-2:#ff9a3d;
-  }
+  :root{--bg:#0a0a0b;--line:#232327;--ink:#f2f2f3;--muted:#9a9aa2;--accent:#e8791f;--accent-2:#ff9a3d}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-  /* subtle board grid + glow */
-  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(600px 380px at 50% -40px, rgba(232,121,31,.22), transparent 70%),
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0/64px 64px,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/64px 64px;
-    mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
-    opacity:.55}
-
-  header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px}
-  .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;
-    background:linear-gradient(160deg,var(--accent-2),var(--accent));box-shadow:0 0 28px rgba(232,121,31,.45)}
-  nav a{color:var(--muted);font-size:14px;margin-left:26px;transition:color .2s}
-  nav a:hover{color:var(--ink)}
-
-  .hero{padding:96px 0 80px;text-align:center}
-  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent-2);
-    border:1px solid rgba(232,121,31,.35);padding:6px 14px;border-radius:999px;margin-bottom:26px}
-  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-1.5px;font-weight:800}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 380px at 50% -40px,rgba(232,121,31,.22),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);opacity:.55}
+  header{max-width:1080px;width:100%;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:12px;font-weight:700}
+  .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(160deg,var(--accent-2),var(--accent));box-shadow:0 0 28px rgba(232,121,31,.45)}
+  main{flex:1;display:grid;place-items:center;text-align:center;padding:60px 24px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent-2);border:1px solid rgba(232,121,31,.35);padding:6px 14px;border-radius:999px;margin-bottom:26px}
+  h1{font-size:clamp(38px,6.5vw,70px);line-height:1.04;letter-spacing:-1.5px;font-weight:800;max-width:860px}
   h1 span{background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{max-width:620px;margin:22px auto 0;color:var(--muted);font-size:18px}
-  .ctas{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s, box-shadow .2s, background .2s}
-  .btn-primary{background:linear-gradient(160deg,var(--accent-2),var(--accent));color:#fff;box-shadow:0 8px 30px rgba(232,121,31,.35)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 38px rgba(232,121,31,.5)}
-  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
-  .btn-ghost:hover{border-color:#3a3a40}
-
-  section{padding:72px 0}
-  .label{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-  h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;font-weight:750;margin-bottom:28px}
-
-  .product{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-  .product .art{position:relative;min-height:340px;background:
-      radial-gradient(420px 260px at 30% 30%, rgba(232,121,31,.28), transparent 70%),
-      linear-gradient(160deg,#16161a,#0d0d10)}
-  .product .art svg{position:absolute;inset:0;width:100%;height:100%}
-  .product .body{padding:38px 36px;display:flex;flex-direction:column}
-  .tag{align-self:flex-start;font-size:12px;font-weight:600;color:#111;background:var(--accent-2);padding:4px 10px;border-radius:6px;margin-bottom:16px}
-  .product h3{font-size:30px;letter-spacing:-.5px;margin-bottom:6px}
-  .product .sub{color:var(--muted);margin-bottom:22px}
-  .feats{list-style:none;display:grid;gap:10px;margin-bottom:28px}
-  .feats li{position:relative;padding-left:22px;color:#d6d6da;font-size:15px}
-  .feats li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
-  .price{display:flex;align-items:baseline;gap:10px;margin-top:auto;margin-bottom:18px}
-  .price b{font-size:34px;letter-spacing:-.5px}
-  .price small{color:var(--muted)}
-  .product .ctas{justify-content:flex-start;margin-top:0}
-
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{border:1px solid var(--line);border-radius:14px;padding:26px;background:rgba(18,18,20,.7)}
-  .card h4{font-size:17px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px}
-  .num{font-size:13px;color:var(--accent-2);font-weight:700;letter-spacing:1px;margin-bottom:12px}
-
-  .next{border:1px dashed #33333a;border-radius:18px;padding:42px;text-align:center;background:rgba(18,18,20,.5)}
-  .next p{color:var(--muted);max-width:520px;margin:10px auto 26px}
-
-  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a:hover{color:var(--ink)}
-
-  @media (max-width:820px){
-    .product{grid-template-columns:1fr}
-    .product .art{min-height:220px}
-    .grid3{grid-template-columns:1fr}
-    nav a{margin-left:16px}
-    .hero{padding:64px 0 56px}
-  }
+  p{max-width:600px;margin:22px auto 0;color:var(--muted);font-size:18px;line-height:1.55}
+  .soon{margin-top:34px;font-size:14px;color:var(--muted)}
+  .soon b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:26px 24px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-
-<div class="wrap">
-  <header>
-    <a class="brand" href="#"><span class="mark">SG</span>Silent Gambit</a>
-    <nav>
-      <a href="#products">Products</a>
-      <a href="#how">How it works</a>
-      <a href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Discord</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <div class="eyebrow">Software studio</div>
-    <h1>Make the move<br><span>nobody sees.</span></h1>
-    <p class="lede">Silent Gambit builds quiet, premium automation for simulators and games. It does the work in the background, and you stay in control.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="#products">See GateToGate</a>
-      <a class="btn btn-ghost" href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Join the Discord</a>
-    </div>
+<header><span class="mark">SG</span>Silent Gambit</header>
+<main>
+  <div>
+    <div class="eyebrow">AI front desk for local businesses</div>
+    <h1>Every missed call is a job <span>your competitor gets.</span></h1>
+    <p>Silent Gambit sets up an AI receptionist for service businesses. It answers every call, texts back missed callers, books the job and follows up on leads, around the clock.</p>
+    <div class="soon"><b>Opening for first clients soon.</b></div>
   </div>
-</div>
-
-<section id="products">
-  <div class="wrap">
-    <div class="label">Products</div>
-    <h2>The first move</h2>
-
-    <div class="product">
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="trail" x1="0" x2="1">
-              <stop offset="0" stop-color="#e8791f" stop-opacity="0"/>
-              <stop offset="1" stop-color="#ff9a3d" stop-opacity=".9"/>
-            </linearGradient>
-          </defs>
-          <path d="M40 270 C 170 260, 230 120, 360 110 S 540 70, 580 60" fill="none" stroke="url(#trail)" stroke-width="2.5" stroke-dasharray="6 8"/>
-          <circle cx="40" cy="270" r="6" fill="#e8791f"/>
-          <circle cx="580" cy="60" r="6" fill="#ff9a3d"/>
-          <text x="40" y="300" fill="#9a9aa2" font-family="ui-monospace,Menlo,monospace" font-size="13">GATE</text>
-          <text x="545" y="44" fill="#9a9aa2" font-family="ui-monospace,Menlo,monospace" font-size="13">GATE</text>
-          <g transform="translate(360 110) rotate(-14)">
-            <path d="M-26 0 L22 0 L30 -3 L22 -6 L-20 -6 Z M-4 -6 L8 -22 L14 -22 L8 -6 Z M-4 0 L8 16 L14 16 L8 0 Z M-24 -6 L-20 -14 L-16 -14 L-18 -6 Z" fill="#f2f2f3"/>
-          </g>
-        </svg>
-      </div>
-      <div class="body">
-        <span class="tag">Early access · Dec 1, 2026</span>
-        <h3>GateToGate</h3>
-        <p class="sub">A gate-to-gate autopilot for Microsoft Flight Simulator 2024.</p>
-        <ul class="feats">
-          <li>Pushback, taxi, takeoff, cruise, landing and parking, all automated</li>
-          <li>SimBrief routes, its own ATC, crew callouts and cabin announcements</li>
-          <li>Leave it flying while you're away. Take over any time with one key</li>
-          <li>Built light, for minimal framerate impact</li>
-        </ul>
-        <div class="price"><b>$20</b><small>one-time · all current and future features during early access</small></div>
-        <div class="ctas">
-          <a class="btn btn-primary" href="https://autogatetogate.com" target="_blank" rel="noopener">Learn more</a>
-          <a class="btn btn-ghost" href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Get launch updates</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="label">How it works</div>
-    <h2>Buy once. Own it.</h2>
-    <div class="grid3">
-      <div class="card"><div class="num">01</div><h4>Checkout</h4><p>Secure checkout. Sales tax and VAT are handled for you.</p></div>
-      <div class="card"><div class="num">02</div><h4>Instant license</h4><p>Your license key and download arrive by email right away.</p></div>
-      <div class="card"><div class="num">03</div><h4>Free updates</h4><p>Early-access buyers get every update, including future features.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="next">
-      <div class="label">Coming next</div>
-      <h2 style="margin-bottom:0">More moves on the board.</h2>
-      <p>New tools for simulators and games are in development. Join the Discord to hear first.</p>
-      <a class="btn btn-ghost" href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Join the Discord</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Silent Gambit. Not affiliated with Microsoft or Asobo Studio.</span>
-    <span><a href="https://autogatetogate.com" target="_blank" rel="noopener">GateToGate</a> · <a href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Discord</a></span>
-  </div>
-</footer>
+</main>
+<footer>© 2026 Silent Gambit</footer>
 </body>
 </html>
