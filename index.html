@@ -1,168 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silent Gambit | AI front desk for local businesses</title>
-<meta name="description" content="Silent Gambit sets up an AI receptionist for local service businesses. Every call answered, every job booked, day or night.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="An AI receptionist for local businesses in Storm Lake, Iowa. Answer calls in English and Spanish, book appointments and route emergencies around the clock.">
+<meta name="theme-color" content="#060809">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--bg:#000;--ink:#fff;--soft:#9b9b9b;--body:#cfcfcf;--line:#242424}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:300 17px/1.7 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,20px)}
-.label{font-size:12px;font-weight:400;font-stretch:112%;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:0}
-
-.nav{position:absolute;inset:0 0 auto 0;z-index:2}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px}
-.brand{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;font-stretch:125%;letter-spacing:.42em;text-transform:uppercase}
-.brand svg{width:26px;height:26px;flex:none}
-
-.hero{position:relative;min-height:min(100svh,940px);display:grid;align-content:center;padding-block:120px 80px}
-.hero .wrap{width:100%}
-.hero h1{margin:18px 0 0;font-weight:200;font-stretch:118%;font-size:clamp(40px,7.4vw,112px);line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
-.wave{display:block;width:100%;height:clamp(90px,16vw,190px);margin-block:clamp(28px,5vw,56px)}
-.hero .sub{margin:0;max-width:50ch;font-size:clamp(17px,1.5vw,20px);color:var(--body)}
-
-.band{border-top:1px solid var(--line);padding-block:clamp(64px,10vw,140px)}
-h2{margin:14px 0 0;font-weight:200;font-stretch:116%;font-size:clamp(28px,4vw,56px);line-height:1.1;text-transform:uppercase;letter-spacing:.015em;max-width:20ch}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,6vw,80px);border-top:1px solid var(--line)}
-.three div{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
-.three div+div{padding-left:28px}
-.three div:last-child{border-right:0}
-.three .n{font-size:13px;letter-spacing:.2em;color:var(--soft)}
-.three h3{margin:18px 0 8px;font-weight:400;font-stretch:112%;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
-.three p{margin:0;color:var(--body)}
-
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,110px);align-items:start}
-.split .copy p:not(.label){color:var(--body);max-width:44ch;margin:22px 0 0}
-.record{margin:0;border-top:1px solid var(--ink)}
-.record div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding-block:17px;border-bottom:1px solid var(--line)}
-.record dt{font-size:12px;font-weight:400;font-stretch:112%;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);padding-top:5px}
-.record dd{margin:0}
-.fine{margin:16px 0 0;font-size:13px;color:var(--soft)}
-
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line)}
-.facts div{padding:30px 24px 30px 0}
-.facts b{display:block;font-weight:200;font-stretch:116%;font-size:clamp(26px,3vw,40px);line-height:1.1;text-transform:uppercase}
-.facts span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
-
-.end{border-top:1px solid var(--line);text-align:center;padding-block:clamp(90px,14vw,200px)}
-.end h2{margin-inline:auto;max-width:none;font-size:clamp(30px,5.2vw,76px)}
-.end p:not(.label){margin:26px auto 0;max-width:46ch;color:var(--body)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:26px}
-
-@media(max-width:860px){
-  .three,.split{grid-template-columns:minmax(0,1fr)}
-  .three div,.three div+div{border-right:0;border-bottom:1px solid var(--line);padding:26px 0}
-  .three div:last-child{border-bottom:0}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .brand{font-size:13px;letter-spacing:.3em}
-  .nav .label{display:none}
-  .record div{grid-template-columns:7.5em minmax(0,1fr)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#91f6d5;--line:#2c3233}
+body{margin:0;background:#060809;color:#fafafa;font:330 18px/1.62 Archivo,Arial,sans-serif}
+header,section,footer{width:min(1180px,88%);margin:auto}
+header,footer,.row,.brand,a,.tabs{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{height:86px;border-bottom:1px solid var(--line)}
+small,.brand,dt,footer,.tag{display:block;font:480 11px/1.55 Archivo,Arial,sans-serif;font-stretch:112%;letter-spacing:.2em;text-transform:uppercase;color:#b5bfc1}
+.brand{display:flex;color:white;font-size:14px;letter-spacing:.32em;font-weight:660}
+svg{width:26px;color:var(--mint)}
+.hero{padding:clamp(60px,6vw,100px) 0;background:radial-gradient(ellipse 53% 26% at 73% 62%,#0a201e,transparent)}
+.hero small,.tag,.num{color:var(--mint)}
+h1,h2,h3{font-weight:235;font-stretch:118%;text-transform:uppercase;line-height:1.04;margin:20px 0}
+h1{font-size:clamp(30px,9.1vw,116px);letter-spacing:-.015em}
+h1 span{color:var(--mint)}
+canvas{width:100%;height:clamp(98px,12vw,170px);display:block;margin:22px 0}
+p{color:#c3cbcd;margin:0;max-width:57ch;text-wrap:pretty}
+a,button{color:inherit;font:550 15px Archivo,Arial,sans-serif;cursor:pointer}
+a{background:var(--mint);color:#06241e;text-decoration:none;border-radius:40px;padding:16px 24px;flex:none;gap:28px}
+a:hover{background:#c3ffec}
+a span{font-size:21px}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+section+section{border-top:1px solid var(--line);padding:clamp(65px,8vw,120px) 0}
+h2{font-size:clamp(28px,4.3vw,60px);max-width:21ch;text-wrap:balance;margin-bottom:30px}
+h3{font-size:25px;font-weight:400}
+.grid,#sample,.standard{display:grid;gap:4vw;grid-template-columns:repeat(3,1fr)}
+.grid{margin-top:55px}
+.grid article{border-top:1px solid var(--line);padding-top:24px}
+.num{font:14px monospace}
+#sample{grid-template-columns: .9fr 1.1fr;align-items:center}
+.tabs{justify-content:start;flex-wrap:wrap;gap:8px;margin-top:30px}
+button{border:1px solid #556163;background:transparent;border-radius:25px;padding:13px 18px}
+button:hover{border-color:white}
+[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#10251f}
+.record{background:linear-gradient(140deg,#132021,#0b0f11 65%);border:1px solid #344342;border-radius:20px;padding:clamp(18px,3vw,40px);min-width:0;font-size:16px}
+.tag{letter-spacing:.13em}
+dl{margin:18px 0 0}
+dl div{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:30% 1fr;gap:8px}
+dt{padding-top:5px;letter-spacing:.12em}
+dd{margin:0}
+#phone{white-space:nowrap}
+#priority{color:#ffc097;font-weight:550}
+.standard{grid-template-columns:repeat(4,1fr);gap:30px;margin-top:30px}
+.standard b{display:block;font-weight:420;font-size:22px;margin-bottom:8px}
+.standard p{font-size:16px}
+footer{display:flex;border-top:1px solid var(--line);padding:32px 0}
+@media(max-width:900px){
+#sample,.grid{grid-template-columns:1fr;gap:32px}
+.standard{grid-template-columns:1fr 1fr}
+.row{align-items:start;flex-direction:column;gap:25px}
+.hero{background:none}
 }
+@media(max-width:600px){
+body{font-size:16px}
+header{height:70px}
+header small{display:none}
+small,footer{font-size:10px;letter-spacing:.13em}
+.brand{font-size:12px}
+h1{font-size:9.65vw;line-height:1.13}
+canvas{margin:12px 0}
+.standard{grid-template-columns:1fr}
+dl div{grid-template-columns:1fr;gap:3px;padding:11px 0}
+button{padding:13px;font-size:14px}
+footer{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-
-<header class="nav"><div class="wrap">
-  <span class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M4 14v4M9 10v12M14 5v22M19 11v10M24 8v16M29 14v4"/></svg>
-    Silent Gambit
-  </span>
-  <span class="label">Storm Lake, Iowa</span>
-</div></header>
-
+<header><div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1 11v4m4-8v12m4-16v20m4-14v8m4-12v16m4-13v10m4-7v4"/></svg>Silent Gambit</div><small>Storm Lake, Iowa</small></header>
 <main>
-  <section class="hero"><div class="wrap">
-    <p class="label">AI front desk for local businesses</p>
-    <h1>Every call,<br>answered.</h1>
-    <canvas class="wave" id="wave" role="img" aria-label="A voice on the line"></canvas>
-    <p class="sub">Every missed call is a job your competitor gets. Silent Gambit gives your business a receptionist that picks up day or night, books the job, and tells you who called.</p>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <p class="label">The service</p>
-    <h2>A front desk that never steps away.</h2>
-    <div class="three">
-      <div><span class="n">01</span><h3>Answer</h3><p>Your phone is picked up on the first ring, around the clock, in English or Spanish.</p></div>
-      <div><span class="n">02</span><h3>Book</h3><p>The job goes straight onto your calendar. Emergencies ring through to your cell.</p></div>
-      <div><span class="n">03</span><h3>Report</h3><p>You get the caller's name, number, and what they need the moment the call ends.</p></div>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap split">
-    <div class="copy">
-      <p class="label">After every call</p>
-      <h2>Nothing lost. Nothing guessed.</h2>
-      <p>Each call becomes a clear record on your phone. No voicemail to dig through, and no customer left wondering if anyone heard them.</p>
-    </div>
-    <div>
-      <dl class="record">
-        <div><dt>Time</dt><dd>Thursday, 2:14 AM</dd></div>
-        <div><dt>Caller</dt><dd>Karen Schmidt, 712-555-0142</dd></div>
-        <div><dt>Need</dt><dd>Furnace out. 15 degrees outside, newborn at home.</dd></div>
-        <div><dt>Priority</dt><dd>Emergency</dd></div>
-        <div><dt>Outcome</dt><dd>Connected to the on-call technician</dd></div>
-        <div><dt>Handled by</dt><dd>Ava, AI front desk</dd></div>
-      </dl>
-      <p class="fine">Sample call record.</p>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <p class="label">The standard</p>
-    <div class="facts">
-      <div><b>24 / 7</b><span>Nights, weekends, and holidays</span></div>
-      <div><b>Bilingual</b><span>English and Spanish, switched by the caller</span></div>
-      <div><b>Honest</b><span>Says it's an AI when asked, and offers a person</span></div>
-      <div><b>Local</b><span>Built and run in Storm Lake, Iowa</span></div>
-    </div>
-  </div></section>
-
-  <section class="end"><div class="wrap">
-    <p class="label">Founding clients</p>
-    <h2>Opening soon.</h2>
-    <p>Silent Gambit is taking its first clients shortly. Set up for your business, your prices, and your town.</p>
-  </div></section>
+<section class="hero">
+<small>AI front desk for local businesses</small>
+<h1>Every call,<br>answered<span>.</span></h1>
+<canvas aria-hidden="true"></canvas>
+<div class="row"><p>When you’re on a job or asleep, Silent Gambit answers your calls, books appointments and sends you a summary. Urgent calls go straight to your phone.</p><a href="#sample">See a sample call <span aria-hidden="true">↓</span></a></div>
+</section>
+<section id="sample" tabindex="-1">
+<div><small>After every call</small><h2>See what lands on your phone.</h2><p>Choose a sample call to see who called, what they needed and how your AI receptionist handled it.</p>
+<div class="tabs" role="group" aria-label="Sample calls"><button aria-pressed="true">Emergency</button><button aria-pressed="false">Booking</button></div></div>
+<article class="record" aria-live="polite" aria-atomic="true"><div class="tag">Sample call · <span id="time">Thursday, 2:14 AM</span></div>
+<dl>
+<div><dt>Caller</dt><dd><span id="caller">Karen Schmidt</span><br><span id="phone">712-555-0142</span></dd></div>
+<div><dt>Need</dt><dd id="need">Furnace out. It’s 15°F outside and there’s a newborn at home.</dd></div>
+<div><dt>Priority</dt><dd id="priority">Emergency</dd></div>
+<div><dt>Outcome</dt><dd id="outcome">Connected to the on-call technician</dd></div>
+<div><dt>Handled by</dt><dd>Ava, AI front desk</dd></div>
+</dl></article>
+</section>
+<section><small>The service</small><h2>A front desk that never steps away.</h2>
+<div class="grid">
+<article><span class="num">01</span><h3>Answer</h3><p>Your AI receptionist picks up on the first ring, day or night, in English or Spanish.</p></article>
+<article><span class="num">02</span><h3>Book</h3><p>Appointments go straight onto your calendar. Emergencies ring through to your cell.</p></article>
+<article><span class="num">03</span><h3>Report</h3><p>You get the caller’s name, number and request as soon as the call ends.</p></article>
+</div></section>
+<section><small>The standard</small><div class="standard">
+<div><b>24 / 7</b><p>Nights, weekends and holidays</p></div>
+<div><b>Bilingual</b><p>Callers can switch between English and Spanish.</p></div>
+<div><b>Honest</b><p>Identifies itself as AI when asked and offers a human contact.</p></div>
+<div><b>Local</b><p>Built and run in Storm Lake, Iowa</p></div>
+</div></section>
+<section><small>Founding clients</small><h2>Opening soon.</h2><p>Silent Gambit will soon welcome its first clients. We’ll set up your front desk around your services, prices and service area.</p></section>
 </main>
-
-<footer><div class="wrap">
-  <span class="label">© 2026 Silent Gambit</span>
-  <span class="label">Storm Lake, Iowa</span>
-</div></footer>
-
+<footer><span>© 2026 Silent Gambit</span><span>Storm Lake, Iowa</span></footer>
 <script>
-{
-const c=document.getElementById('wave'),x=c.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,t=0;
-const amp=(u,t)=>{
-  const env=Math.pow(Math.sin(Math.PI*u),1.6);
-  const v=Math.sin(u*38+t*1.1)*.5+Math.sin(u*91-t*1.7)*.3+Math.sin(u*17+t*.6)*.2;
-  const words=.55+.45*Math.sin(u*9-t*.5);
-  return Math.abs(v)*env*words;
-};
-function draw(){
-  x.clearRect(0,0,W,H);
-  const gap=W<600?5:7,n=Math.floor(W/gap),mid=H/2;
-  x.lineWidth=1;
-  for(let i=0;i<=n;i++){
-    const u=i/n,a=amp(u,t),h=Math.max(.5,a*H*.48);
-    x.strokeStyle='rgba(255,255,255,'+(.28+.72*Math.min(1,a*1.6))+')';
-    x.beginPath();x.moveTo(i*gap+.5,mid-h);x.lineTo(i*gap+.5,mid+h);x.stroke();
+const buttons=[...document.querySelectorAll('button')];
+const fields=['time','caller','phone','need','priority','outcome'].map(id=>document.getElementById(id));
+const calls=[fields.map(el=>el.textContent),['Monday, 9:32 AM','Alex Rivera','712-555-0168','Annual furnace tune-up before winter. Tuesday morning works best.','Routine','Booked for Tuesday at 10:00 AM']];
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ fields.forEach((field,j)=>field.textContent=calls[i][j]);
+ fields[4].style.color=i?'var(--mint)':'';
+});
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const peaks=[[.12,.29],[.21,.8],[.27,.34],[.37,.56],[.49,.18],[.62,.43],[.69,1],[.76,.32],[.9,.25]];
+let w,h,frame=0,visible=true,elapsed=0,last=null;
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight;
+ const d=Math.min(devicePixelRatio||1,3);
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ ctx.setTransform(d,0,0,d,0,0);
+ const gradient=ctx.createLinearGradient(0,0,w,0);
+ ['#426961','#c5f8ef','#68c6b5','#94ffdb','#426961'].forEach((c,i)=>gradient.addColorStop(i/4,c));
+ ctx.fillStyle=gradient;
+ draw(elapsed);
+}
+function draw(t){
+ ctx.clearRect(0,0,w,h);
+ // Move groups of syllables across fixed bars, fading them at both edges.
+ const groups=peaks.map(([center,level],i)=>[
+  (center+1-(t*.105)%1)%1,
+  level*(.76+.24*Math.cos(t*4.6+i*2.3))
+ ]);
+ for(let x=1;x<w;x+=w<600?4:6){
+  const u=x/w;
+  let envelope=0;
+  for(const [center,level] of groups){
+   const distance=Math.abs(u-center);
+   const r=Math.min(distance,1-distance)/.029;
+   envelope+=level*Math.exp(-r*r);
   }
+  const texture=.73+.18*Math.cos(150*u+12*t)+.09*Math.sin(413*u+8*t);
+  const fade=Math.min(1,u*11,(1-u)*11);
+  const bar=2+h*.94*Math.min(1,envelope)*texture*fade;
+  ctx.fillRect(x,(h-bar)/2,1.65,bar);
+ }
 }
-function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw();}
-function loop(){t+=.012;draw();requestAnimationFrame(loop);}
-new ResizeObserver(size).observe(c);size();
-if(!still)loop();
+function tick(now){
+ if(last===null)last=now;
+ if(now-last>=1000/32){
+  elapsed+=Math.min(now-last,100)/1000;
+  last=now;
+  draw(elapsed);
+ }
+ frame=requestAnimationFrame(tick);
 }
+function syncMotion(){
+ cancelAnimationFrame(frame);
+ last=null;
+ if(reduced.matches){elapsed=0;draw(0)}
+ else if(visible&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+resize();
+new ResizeObserver(resize).observe(canvas);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas);
+document.addEventListener('visibilitychange',syncMotion);
+reduced.addEventListener('change',syncMotion);
+syncMotion();
 </script>
 <script src="/pulse.js" defer></script>
-</body>
-</html>
+</body></html>
+
